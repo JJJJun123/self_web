@@ -7,10 +7,8 @@
 ## 结构
 
 ```
-index.html            页面内容（改简历内容就改这里）
-assets/css/style.css  样式（设计变量集中在 :root）
-assets/js/main.js     入场动画、滚动显现、数字滚动、导航高亮
-assets/fonts/         自托管字体（STIX Two Text + IBM Plex Mono，仅 latin 子集）
+index.html            页面内容与站内导航
+assets/css/style.css  响应式样式，配色和排版变量集中在 :root
 assets/img/           头像与证书图片
 ```
 
@@ -34,6 +32,4 @@ HTTPS 证书由 certbot 管理，自动续期。
 
 ## 设计说明
 
-方向：「年报印刷 × 风控终端」。宣纸底色 + 墨色文字 + 印章红点缀；
-中文标题用系统宋体，拉丁字符用 STIX Two Text（科学出版衬线），数字与标签用 IBM Plex Mono。
-配色、字体、间距变量都在 `style.css` 的 `:root` 里，整体换肤只动那一处。
+冷白底、深色文字和蓝色强调，使用系统字体。桌面双栏首屏，窄屏单栏。中证债券平台放在金仕达经历中单独呈现。页面通过 HTML 和 CSS 渲染，站内跳转使用原生链接。
