@@ -457,82 +457,7 @@ ol {
   color: var(--ink-secondary);
 }
 
-/* Featured Project Inside Kingstar (Bond Platform Rebuild)
-   -------------------------------------------------------------------------- */
-.featured-project {
-  margin-top: 1.25rem;
-  padding: clamp(1.25rem, 3vw, 2rem) clamp(1.15rem, 3vw, 2.15rem);
-  background-color: var(--wash);
-  border-left: 4px solid var(--accent);
-  border-top: 1px solid var(--wash-deep);
-  border-right: 1px solid var(--wash-deep);
-  border-bottom: 1px solid var(--wash-deep);
-}
-
-.featured-project-head {
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--rule);
-}
-
-
-.featured-title {
-  margin-top: 0.35rem;
-  font-size: clamp(1.25rem, 2.1vw, 1.5rem);
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--ink);
-}
-
-.featured-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.2rem 0.5rem;
-  margin-top: 0.5rem;
-  font-size: 0.9375rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-secondary);
-}
-
-.meta-sep {
-  color: var(--ink-muted);
-}
-
-.featured-overview {
-  margin-top: 1.15rem;
-  font-size: 1.03125rem;
-  line-height: 1.8;
-  color: var(--ink);
-}
-
-.featured-scope {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.95rem;
-  margin-top: 1.25rem;
-  padding-top: 1.15rem;
-  border-top: 1px solid var(--rule);
-}
-
-.scope-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.25rem;
-}
-
-.scope-row dt {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: var(--accent);
-}
-
-.scope-row dd {
-  font-size: 1rem;
-  line-height: 1.75;
-  color: var(--ink-secondary);
-}
-
-/* Separate Independent Workstream Inside Kingstar
+/* Workstreams Inside Kingstar
    -------------------------------------------------------------------------- */
 .workstream {
   margin-top: 2rem;
@@ -551,6 +476,22 @@ ol {
   font-weight: 700;
   line-height: 1.35;
   color: var(--ink);
+}
+
+.workstream-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
+.workstream-overview {
+  margin-top: 0.75rem;
+  line-height: 1.8;
+  color: var(--ink-secondary);
 }
 
 /* Editorial Detail Lists
@@ -737,14 +678,6 @@ ol {
   color: var(--ink);
 }
 
-.contact-lead {
-  margin-top: 0.9rem;
-  max-width: 38rem;
-  font-size: 1.03125rem;
-  line-height: 1.8;
-  color: var(--ink-secondary);
-}
-
 .contact-list {
   display: flex;
   flex-direction: column;
@@ -827,12 +760,6 @@ ol {
 
   .site-nav {
     gap: 0.5rem 1.75rem;
-  }
-
-  .scope-row {
-    grid-template-columns: 8.5rem minmax(0, 1fr);
-    gap: 1.25rem;
-    align-items: baseline;
   }
 
   .contact-row {
