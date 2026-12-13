@@ -42,9 +42,10 @@ jobs:
       - name: 验证线上已更新
         run: |
           sleep 3
-          body=$(curl -fsSL --max-time 30 "https://me.jjjj789.win/?cb=${GITHUB_SHA}")
-          for kw in "个人项目" "Matcher"; do
-            echo "$body" | grep -q "$kw" || { echo "::error::线上未找到关键词: $kw"; exit 1; }
+          for file in index.html assets/css/style.css; do
+            url="https://me.jjjj789.win/${file#index.html}?cb=${GITHUB_SHA}"
+            curl -fsSL --retry 2 --max-time 30 "$url" -o "$RUNNER_TEMP/site-check"
+            cmp "$file" "$RUNNER_TEMP/site-check" || { echo "::error::线上文件不一致: $file"; exit 1; }
           done
           echo "线上验证通过"
 
