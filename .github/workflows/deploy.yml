@@ -42,11 +42,16 @@ jobs:
       - name: 验证线上已更新
         run: |
           sleep 3
-          for file in index.html assets/css/style.css; do
-            url="https://me.jjjj789.win/${file#index.html}?cb=${GITHUB_SHA}"
-            curl -fsSL --retry 2 --max-time 30 "$url" -o "$RUNNER_TEMP/site-check"
-            cmp "$file" "$RUNNER_TEMP/site-check" || { echo "::error::线上文件不一致: $file"; exit 1; }
-          done
+          site="https://me.jjjj789.win"
+          curl -fsSL --retry 2 --max-time 30 "$site/?cb=$GITHUB_SHA" -o "$RUNNER_TEMP/home.html"
+          # Cloudflare 会改写邮箱链接，并在 body 末尾插入解码脚本。
+          normalize() {
+            sed -E '/<a class="contact-link" href="(mailto:|\/cdn-cgi\/l\/email-protection)/,/<\/a>/d; /<\/body>/d' "$1"
+          }
+          diff -q <(normalize index.html) <(normalize "$RUNNER_TEMP/home.html")
+          grep -Eq 'href="(mailto:|/cdn-cgi/l/email-protection)' "$RUNNER_TEMP/home.html"
+          curl -fsSL --retry 2 --max-time 30 "$site/assets/css/style.css?cb=$GITHUB_SHA" -o "$RUNNER_TEMP/site.css"
+          cmp assets/css/style.css "$RUNNER_TEMP/site.css"
           echo "线上验证通过"
 
       - name: 清理密钥
